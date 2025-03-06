@@ -9,10 +9,16 @@ type Info interface {
 	Path() string
 	Size() int64
 	Exists() bool
-	SetPath(string)
+	SetPath(string) bool
 }
 
-func (f *FileInfo) Path() string     { return f.path }
-func (f *FileInfo) Size() int64      { return f.size }
-func (f *FileInfo) Exists() bool     { return f.exists }
-func (f *FileInfo) SetPath(p string) { f.path = p }
+func (f *FileInfo) Path() string { return f.path }
+func (f *FileInfo) Size() int64  { return f.size }
+func (f *FileInfo) Exists() bool { return f.exists }
+func (f *FileInfo) SetPath(p string) bool {
+	if f.path == p {
+		return false
+	}
+	f.path = p
+	return true
+}
