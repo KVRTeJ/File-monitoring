@@ -23,3 +23,5 @@ func (f *FileInfo) SetPath(p string) bool {
 	return true
 }
 func NewInfo(p string, n int64, e bool) *FileInfo { return &FileInfo{p, n, e} }
+
+type Observer struct{ files []FileInfo }
