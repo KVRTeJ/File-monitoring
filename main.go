@@ -40,6 +40,7 @@ func main() {
 	if len(paths) == 0 {
 		paths = []string{"test.txt", "test2.txt"}
 	}
+	paths = paths[:1]
 	files := map[string]*state{}
 	for _, p := range paths {
 		files[p] = new(state)
