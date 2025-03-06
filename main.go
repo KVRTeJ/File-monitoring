@@ -35,7 +35,7 @@ func (s *state) check(path string, w io.Writer) error {
 	*s = next
 	return nil
 }
-func observe() {
+func main() {
 	paths := os.Args[1:]
 	if len(paths) == 0 {
 		paths = []string{"test.txt", "test2.txt"}
@@ -54,5 +54,3 @@ func observe() {
 		time.Sleep(500 * time.Millisecond)
 	}
 }
-
-func main() { fmt.Println("test"); fmt.Println("test2") }
