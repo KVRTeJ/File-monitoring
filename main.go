@@ -21,16 +21,16 @@ func (s *state) check(path string, w io.Writer) error {
 	if next.exists {
 		next.size = f.Size()
 	}
-	if false {
+	if *s == next {
 		return nil
 	}
 	switch {
 	case !next.exists:
 		fmt.Fprintf(w, "File %s does not exist\n", path)
 	case !s.exists:
-		fmt.Fprintf(w, "File %s exists and it's size is %d\n", path, next.size)
-	default:
 		fmt.Fprintf(w, "File %s changed size to %d\n", path, next.size)
+	default:
+		fmt.Fprintf(w, "File %s exists and it's size is %d\n", path, next.size)
 	}
 	*s = next
 	return nil
@@ -50,6 +50,6 @@ func main() {
 				fmt.Fprintln(os.Stderr, err)
 			}
 		}
-		time.Sleep(500 * time.Millisecond)
+		time.Sleep(time.Second)
 	}
 }
