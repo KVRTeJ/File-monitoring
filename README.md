@@ -1,6 +1,6 @@
 # File-monitoring — Go reconstruction
 
-[Original C++ revision](https://github.com/KVRTeJ/File-monitoring/commit/e52fc6be87a5656add7c6646c86d5ef943b6a1f0)
+[Original C++ revision](https://github.com/KVRTeJ/File-monitoring/commit/80278d6140181353bcdd538334ef5574ac632004)
 
 Author timestamps belong to the source revisions. This is a later functional reconstruction.
 Qt-specific refactors and incomplete intermediate states are approximated. Some revisions share Go code.
