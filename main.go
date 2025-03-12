@@ -28,9 +28,9 @@ func (s *state) check(path string, w io.Writer) error {
 	case !next.exists:
 		fmt.Fprintf(w, "File %s does not exist\n", path)
 	case !s.exists:
-		fmt.Fprintf(w, "File %s changed size to %d\n", path, next.size)
-	default:
 		fmt.Fprintf(w, "File %s exists and it's size is %d\n", path, next.size)
+	default:
+		fmt.Fprintf(w, "File %s changed size to %d\n", path, next.size)
 	}
 	*s = next
 	return nil
