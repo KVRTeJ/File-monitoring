@@ -42,7 +42,7 @@ func main() {
 	}
 	files := map[string]*state{}
 	for _, p := range paths {
-		files[p] = &state{known: true}
+		files[p] = new(state)
 	}
 	for {
 		for _, p := range paths {
